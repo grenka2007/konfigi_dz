@@ -8,8 +8,8 @@ dictionary: "begin" pair* "end"
 pair: NAME ":=" value ";"
 expression: "?[" OP operand* "]"
 ?operand: value | DECIMAL -> decimal | NAME -> reference
-BINARY.2: /0[bB][01]+/
-DECIMAL: /-?[0-9]+/
+BINARY.2: /0[bB][01]+(?![A-Za-z_0-9])/
+DECIMAL: /-?[0-9]+(?![A-Za-z_0-9])/
 STRING: /@"[^"]*"/
 NAME: /[_a-zA-Z]+/
 OP: "+" | "-" | "abs" | "chr"
