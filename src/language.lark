@@ -1,0 +1,19 @@
+start: declaration* value
+declaration: "var" NAME value ";"
+?value: BINARY -> binary
+      | STRING -> string
+      | array | dictionary | expression
+array: "#(" value* ")"
+dictionary: "begin" pair* "end"
+pair: NAME ":=" value ";"
+expression: "?[" OP operand* "]"
+?operand: value | DECIMAL -> decimal | NAME -> reference
+BINARY.2: /0[bB][01]+/
+DECIMAL: /-?[0-9]+/
+STRING: /@"[^"]*"/
+NAME: /[_a-zA-Z]+/
+OP: "+" | "-" | "abs" | "chr"
+COMMENT: /<!--(?s:.*?)-->/
+%import common.WS
+%ignore WS
+%ignore COMMENT
